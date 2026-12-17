@@ -1,0 +1,8 @@
+# AGS Fin Corp — robots.txt
+# Replace the domain below once the final URL is confirmed.
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://www.agsfincorp.com/sitemap.xml

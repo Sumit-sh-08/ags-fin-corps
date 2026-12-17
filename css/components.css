@@ -1,0 +1,1149 @@
+/* ==========================================================================
+   AGS Fin Corp — components.css
+   Buttons, cards, icons, lists, steps, FAQs and forms.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Icons & eyebrows
+   -------------------------------------------------------------------------- */
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+
+.footer-contact-emoji {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.icon-circle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest);
+}
+
+.icon-circle--gold {
+  background: rgba(198, 160, 71, 0.14);
+  color: var(--gold-ink);
+}
+
+.icon-circle--sm {
+  width: 36px;
+  height: 36px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--gold-ink);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.eyebrow--light {
+  color: var(--gold-soft);
+}
+
+.section--forest .eyebrow {
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & links
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  text-align: center;
+  transition: transform var(--speed) var(--ease),
+    background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.btn .icon {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--speed) var(--ease);
+}
+
+.btn:hover .icon {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--cream);
+  box-shadow: 0 10px 22px -14px rgba(11, 39, 22, 0.65);
+}
+
+.btn--primary:hover {
+  border-color: var(--forest-deep);
+  background: var(--forest-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -16px rgba(11, 39, 22, 0.7);
+}
+
+.btn--gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+
+.btn--gold:hover {
+  border-color: #d3b05c;
+  background: #d3b05c;
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: rgba(252, 250, 245, 0.6);
+  color: var(--forest-deep);
+}
+
+.btn--ghost:hover {
+  border-color: var(--gold);
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
+.btn--outline-light {
+  border-color: rgba(247, 243, 233, 0.32);
+  background: transparent;
+  color: var(--cream);
+}
+
+.btn--outline-light:hover {
+  border-color: var(--gold);
+  background: rgba(247, 243, 233, 0.07);
+  transform: translateY(-1px);
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.84rem;
+  border-radius: 8px;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0.9rem 1.55rem;
+  font-size: 0.95rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--forest);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.4;
+  transition: color var(--speed) var(--ease);
+}
+
+.link-arrow .icon {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--speed) var(--ease);
+}
+
+.link-arrow:hover {
+  color: var(--gold-ink);
+}
+
+.link-arrow:hover .icon {
+  transform: translateX(3px);
+}
+
+.link-arrow--light {
+  color: var(--gold-soft);
+}
+
+.link-arrow--light:hover {
+  color: var(--cream);
+}
+
+/* Accessible text links inside long-form copy */
+.prose a:not(.btn):not(.link-arrow) {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 100, 32, 0.45);
+  text-underline-offset: 0.2em;
+  transition: color var(--speed) var(--ease);
+}
+
+.prose a:not(.btn):not(.link-arrow):hover {
+  color: var(--gold-ink);
+  text-decoration-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Generic cards & grids
+   -------------------------------------------------------------------------- */
+
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+  position: relative;
+  padding: clamp(1.35rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(18, 38, 26, 0.02);
+}
+
+.card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--sage {
+  background: var(--sage);
+  border-color: transparent;
+}
+
+.card--dark {
+  border-color: rgba(247, 243, 233, 0.14);
+  background: var(--forest-deep);
+  color: var(--cream);
+}
+
+.card--dark h3 {
+  color: var(--cream);
+}
+
+.card--dark p {
+  color: rgba(247, 243, 233, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   Service cards (home)
+   -------------------------------------------------------------------------- */
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  transition: transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  left: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 160, 71, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card:hover::after {
+  transform: scaleX(1);
+}
+
+.service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--sage);
+  color: var(--forest);
+}
+
+.service-card__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.service-card__num {
+  color: var(--gold-ink);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.service-card h3 {
+  color: var(--ink);
+}
+
+.service-card p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.service-card .link-arrow {
+  margin-top: 1.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Check lists
+   -------------------------------------------------------------------------- */
+
+.check-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--muted-strong);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.check-list .icon {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.18rem;
+  flex: none;
+  color: var(--gold-ink);
+}
+
+.check-list--light li {
+  color: rgba(247, 243, 233, 0.78);
+}
+
+.check-list--light .icon {
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Layered approach list
+   -------------------------------------------------------------------------- */
+
+.layer-list {
+  display: grid;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.layer:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.layer:last-child {
+  padding-bottom: 0;
+}
+
+.layer__num {
+  color: var(--gold-ink);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.layer h3 {
+  margin-bottom: 0.35rem;
+}
+
+.layer p {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Security cards
+   -------------------------------------------------------------------------- */
+
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.security-card {
+  padding: 1.35rem;
+  border: 1px solid rgba(247, 243, 233, 0.14);
+  border-radius: var(--radius);
+  background: rgba(247, 243, 233, 0.045);
+}
+
+.security-card__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 0.9rem;
+  border-radius: 10px;
+  background: rgba(198, 160, 71, 0.14);
+  color: var(--gold);
+}
+
+.security-card__icon .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.security-card h3 {
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.security-card p {
+  margin-top: 0.4rem;
+  color: rgba(247, 243, 233, 0.62);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.security-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: rgba(247, 243, 233, 0.6);
+  font-size: 0.78rem;
+}
+
+.security-note .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+
+.security-note a {
+  color: var(--gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.security-note a:hover {
+  color: var(--cream);
+}
+
+/* --------------------------------------------------------------------------
+   Process steps
+   -------------------------------------------------------------------------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.step {
+  position: relative;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--cream);
+}
+
+.section--paper .step::before {
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.section--sage .step::before {
+  box-shadow: 0 0 0 4px var(--sage);
+}
+
+.step__num {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--gold-ink);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.step h3 {
+  margin-bottom: 0.45rem;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.68;
+}
+
+/* --------------------------------------------------------------------------
+   Pills / tags
+   -------------------------------------------------------------------------- */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(252, 250, 245, 0.65);
+  color: var(--muted-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(198, 160, 71, 0.15);
+  color: #7d591a;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ accordion
+   -------------------------------------------------------------------------- */
+
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.3rem 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  color: var(--gold-ink);
+}
+
+.faq-item__toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--forest);
+  transition: background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+
+.faq-item__toggle .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.faq-item[open] .faq-item__toggle {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--forest-deep);
+  transform: rotate(180deg);
+}
+
+.faq-item__answer {
+  max-width: 68ch;
+  padding-bottom: 1.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.faq-item__answer p + p {
+  margin-top: 0.75rem;
+}
+
+.faq-item__answer a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 100, 32, 0.45);
+  text-underline-offset: 0.18em;
+}
+
+.faq-item__answer a:hover {
+  color: var(--gold-ink);
+  text-decoration-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  color: var(--muted-strong);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.field label .required {
+  color: var(--gold-ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  transition: border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.field textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23536157' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8b948c;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #c8c1b0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 160, 71, 0.16);
+  outline: none;
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: #a33b2d;
+}
+
+.field__error {
+  color: #8e3024;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.checkbox + .field__error {
+  margin-top: 0.35rem;
+  margin-left: 1.9rem;
+}
+
+.field__hint {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.1rem;
+  flex: none;
+  accent-color: var(--forest);
+}
+
+.checkbox a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.form__footnote {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.form__footnote .icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 0.28rem;
+  vertical-align: -2px;
+  color: var(--gold-ink);
+}
+
+.form-status {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(23, 70, 44, 0.25);
+  border-radius: 8px;
+  background: var(--sage);
+  color: var(--forest-deep);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+.form-status a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Spam honeypot: hidden from people, visible to bots */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* --------------------------------------------------------------------------
+   Contact methods
+   -------------------------------------------------------------------------- */
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-method:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-method:first-child {
+  padding-top: 0;
+}
+
+.contact-method__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest);
+}
+
+.contact-method__icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-method__label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--gold-ink);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contact-method strong,
+.contact-method a.contact-method__value {
+  display: block;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.contact-method a.contact-method__value:hover {
+  color: var(--gold-ink);
+}
+
+.contact-method p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Notes, quote and misc
+   -------------------------------------------------------------------------- */
+
+.fine-print {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.info-note .icon {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.15rem;
+  flex: none;
+  color: var(--gold-ink);
+}
+
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--forest-deep);
+  color: var(--cream);
+  box-shadow: var(--shadow-md);
+}
+
+.quote-card::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.3em;
+  right: 0.12em;
+  color: rgba(198, 160, 71, 0.22);
+  font-family: var(--font-serif);
+  font-size: 7.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quote-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.45;
+}
+
+.quote-card span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.divider-gold {
+  width: 46px;
+  height: 2px;
+  margin: 1.35rem 0;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive components
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .security-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .step {
+    padding-top: 1.2rem;
+  }
+
+  /* Forms: readable 16px text + larger touch targets on phones */
+  .field {
+    gap: 0.45rem;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem;
+  }
+
+  .checkbox {
+    gap: 0.7rem;
+    font-size: 0.86rem;
+  }
+
+  .checkbox input {
+    width: 22px;
+    height: 22px;
+    margin-top: 0;
+  }
+
+  .link-arrow {
+    min-height: 40px;
+    padding-block: 0.2rem;
+  }
+
+  .contact-method a.contact-method__value {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: 0.15rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    min-height: 46px;
+  }
+
+  .service-card {
+    padding: 1.35rem;
+  }
+
+  .faq-item summary {
+    gap: 0.8rem;
+    font-size: 0.94rem;
+  }
+}
+
+/* Comfortable tap targets on tablets and other coarse-pointer devices */
+@media (pointer: coarse) {
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem;
+  }
+
+  .link-arrow {
+    min-height: 40px;
+    padding-block: 0.2rem;
+  }
+
+  .checkbox input {
+    width: 22px;
+    height: 22px;
+    margin-top: 0;
+  }
+
+  .contact-method a.contact-method__value {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: 0.15rem;
+  }
+}

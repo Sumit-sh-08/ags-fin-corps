@@ -1,0 +1,426 @@
+/* ==========================================================================
+   AGS Fin Corp — base.css
+   Design tokens, reset, typography, layout helpers and accessibility.
+   Edit brand colours and fonts in :root below.
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --cream: #f7f3e9;
+  --paper: #fcfaf5;
+  --ink: #12261a;
+  --forest: #17462c;
+  --forest-deep: #0b2716;
+  --forest-soft: #1f5536;
+  --sage: #e8ede3;
+  --sage-deep: #d6e0d0;
+
+  --gold: #c6a047;
+  --gold-soft: #e9dcba;
+  --gold-ink: #8a6420;
+
+  --muted: #536157;
+  --muted-strong: #39483e;
+  --line: #ddd7c8;
+  --line-soft: rgba(18, 38, 26, 0.08);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, Georgia, "Times New Roman", serif;
+
+  /* Spacing & layout */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --section-y-sm: clamp(2.75rem, 5vw, 4.5rem);
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --shadow-sm: 0 6px 18px -10px rgba(11, 39, 22, 0.22);
+  --shadow-md: 0 18px 40px -22px rgba(11, 39, 22, 0.3);
+  --shadow-lg: 0 36px 90px -38px rgba(11, 39, 22, 0.45);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 220ms;
+}
+
+/* --------------------------------------------------------------------------
+   Reset
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+svg {
+  flex: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+p {
+  margin: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+
+h1 {
+  font-size: clamp(2.65rem, 5.6vw, 4.45rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 3.8vw, 3.05rem);
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.12rem, 1.4vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+h4 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.text-gold {
+  color: var(--gold-ink);
+}
+
+em {
+  font-style: italic;
+}
+
+strong {
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   Layout primitives
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + (var(--gutter) * 2));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(860px + (var(--gutter) * 2));
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--sm {
+  padding-block: var(--section-y-sm);
+}
+
+.section--paper {
+  background: var(--paper);
+}
+
+.section--sage {
+  background: var(--sage);
+}
+
+.section--forest {
+  background: var(--forest-deep);
+  color: var(--cream);
+}
+
+.section--line {
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head .lead {
+  margin-top: 1.15rem;
+}
+
+.section-head h2 + p {
+  margin-top: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Skip link & accessible hiding
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--forest-deep);
+  color: var(--cream);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--speed) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Consistent, visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.section--forest :focus-visible,
+.site-footer :focus-visible,
+.mobile-menu :focus-visible {
+  outline-color: var(--gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile ergonomics
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  /* 16px form text prevents automatic zoom on focus in iOS Safari */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences & reveal-on-scroll
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    will-change: opacity, transform;
+  }
+
+  .reveal-ready.is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .reveal-group.reveal-ready > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  }
+
+  .reveal-group.reveal-ready.is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-group.reveal-ready.is-visible > *:nth-child(2) {
+    transition-delay: 80ms;
+  }
+
+  .reveal-group.reveal-ready.is-visible > *:nth-child(3) {
+    transition-delay: 160ms;
+  }
+
+  .reveal-group.reveal-ready.is-visible > *:nth-child(4) {
+    transition-delay: 240ms;
+  }
+
+  .reveal-group.reveal-ready.is-visible > *:nth-child(5) {
+    transition-delay: 320ms;
+  }
+
+  .reveal-group.reveal-ready.is-visible > *:nth-child(6) {
+    transition-delay: 400ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .site-footer,
+  .topbar,
+  .mobile-menu,
+  .menu-toggle,
+  .cta-band,
+  .skip-link {
+    display: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
