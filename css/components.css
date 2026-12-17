@@ -1147,3 +1147,48 @@
     padding-block: 0.15rem;
   }
 }
+
+/* Production SVG layout fix */
+
+.hero__trust li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__trust li svg {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  flex: 0 0 17px;
+}
+
+.service-card__icon svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.security-card__icon svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.check-list li svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.faq-item__toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.hero-float__icon svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

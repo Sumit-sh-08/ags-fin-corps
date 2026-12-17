@@ -40,30 +40,8 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/spokes.css">
 
-  <style>
-    /* Mutual funds hero — growth imagery blended into the cream theme */
-    .page-hero--mutualfunds {
-      background-color: var(--cream);
-      background-image:
-        linear-gradient(90deg, rgba(247, 243, 233, 1) 0%, rgba(247, 243, 233, 0.99) 34%, rgba(247, 243, 233, 0.96) 46%, rgba(247, 243, 233, 0.84) 58%, rgba(247, 243, 233, 0.55) 72%, rgba(247, 243, 233, 0.25) 86%, rgba(247, 243, 233, 0.06) 100%),
-        linear-gradient(180deg, rgba(247, 243, 233, 0.2) 0%, rgba(247, 243, 233, 0.02) 30%, rgba(247, 243, 233, 0.02) 55%, rgba(247, 243, 233, 0.62) 100%),
-        url("assets/img/mutual-funds-hero.webp");
-      background-size: cover;
-      background-position: center, center, center 22%;
-      background-repeat: no-repeat;
-    }
-
-    @media (max-width: 900px) {
-      .page-hero--mutualfunds {
-        background-image:
-          linear-gradient(180deg, rgba(247, 243, 233, 0.98) 0%, rgba(247, 243, 233, 0.94) 45%, rgba(247, 243, 233, 0.82) 72%, rgba(247, 243, 233, 0.68) 100%),
-          url("assets/img/mutual-funds-hero.webp");
-        background-size: cover;
-        background-position: center, center bottom;
-      }
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -194,11 +172,11 @@
           </article>
         </div>
 
-        <div class="section-head" style="margin-top: 3rem;">
-          <p class="play-detail__note" style="text-align:center;"><strong>Risk note:</strong> Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing. Past performance does not guarantee future returns.</p>
+        <div class="section-head detail-note-head">
+          <p class="play-detail__note"><strong>Risk note:</strong> Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing. Past performance does not guarantee future returns.</p>
         </div>
 
-        <div class="cta-band" style="margin-top: 3rem;">
+        <div class="cta-band cta-band--spaced">
           <div class="container">
             <div class="cta-card">
               <div class="cta-card__content">

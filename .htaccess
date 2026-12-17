@@ -28,7 +28,7 @@ ErrorDocument 404 /404.html
   # Inline JSON-LD requires 'unsafe-inline'. All scripts and styles are
   # otherwise first-party only. If you remove the JSON-LD blocks, you can
   # tighten script-src to 'self'.
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com https://consent.google.com; form-action 'self' mailto:; upgrade-insecure-requests"
 </IfModule>
 
 # --------------------------------------------------------------------------

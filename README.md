@@ -142,16 +142,19 @@ Keep the same file names if you replace images, or update the paths in HTML. Use
 
 ## 5. Editing the CSS safely
 
-Load order matters. The four stylesheets are loaded in this order on every page:
+Load order matters. The shared stylesheets are loaded in this order on every page:
 
 1. `base.css` — tokens, reset, typography, utilities, accessibility
 2. `layout.css` — top bar, header, navigation, hero, footer, page structure
 3. `components.css` — buttons, cards, steps, FAQ, forms, icons
 4. `pages.css` — page-specific layouts and their responsive rules
+5. `motion.css` — reveal animations, counters and interactive effects
+
+`services.html`, `insurance.html`, `mutual-funds.html` and `giftcity-investments.html` additionally load `spokes.css` after `motion.css` for their page-specific hero and card styles.
 
 Media queries live next to the components they affect, so the sections remain understandable. Mobile breakpoints are 1080px, 960px, 760px and 520px.
 
-There are no inline styles in the HTML. This is intentional: it keeps the Content-Security-Policy stronger and makes all visual changes live in one place.
+There are no inline `<style>` blocks or `style=""` attributes in the HTML. This is intentional: it keeps the Content-Security-Policy strict (`style-src 'self'`) so pages render correctly on Netlify and other static hosts, and makes all visual changes live in shared stylesheets.
 
 ---
 
